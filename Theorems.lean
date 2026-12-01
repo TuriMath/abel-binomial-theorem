@@ -2,3 +2,4 @@
 import Theorems.AbelBinomial.A
 import Theorems.AbelBinomial.B
 import Theorems.AbelBinomial.Equiv
+import Theorems.AbelBinomial.Proof
