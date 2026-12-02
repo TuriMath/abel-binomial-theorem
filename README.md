@@ -1,8 +1,8 @@
 # Abel's binomial theorem
 
-**Statement.** For all natural m and w ≠ 0, Σₖ C(m,k)(w+m−k)^(m−k−1)(z+k)^k = (z+w+m)^m / w.
+**Statement.** For every natural number m and all complex numbers w ≠ 0 and z, Σ_{k=0}^{m} C(m,k)(w+m−k)^(m−k−1)(z+k)^k = w⁻¹(z+w+m)^m. (The k = m term has exponent −1 on the left factor, so it is the w⁻¹ term.)
 
-**Source.** Wikipedia, "Abel's binomial theorem".
+**Source.** Wikipedia, "Abel's binomial theorem" (N. H. Abel, 1826).
 
 **Status.** verified, Tier 3.
 
