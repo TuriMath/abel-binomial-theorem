@@ -1,20 +1,31 @@
 # Abel's binomial theorem
 
-For all natural m and w ≠ 0, Σₖ C(m,k)(w+m−k)^(m−k−1)(z+k)^k = (z+w+m)^m / w.
+**Statement.** For all natural m and w ≠ 0, Σₖ C(m,k)(w+m−k)^(m−k−1)(z+k)^k = (z+w+m)^m / w.
 
-**Source:** Wikipedia, "Abel's binomial theorem".
-**Status:** verified, Tier 3.
+**Source.** Wikipedia, "Abel's binomial theorem".
 
-## What is checked
+**Status.** verified, Tier 3.
 
-`Theorems/AbelBinomial/Proof.lean` proves `main : A.Statement`, with the gate green and no `sorry` or extra axioms.
-`A.lean` and `B.lean` are two independent Lean statements of the theorem, written without seeing each other. `Equiv.lean` proves they are equivalent. To judge whether the theorem is the right one, read `A.lean`.
+This is a machine-checked proof in Lean 4 and Mathlib, from [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
 
-## Proof
+## What is here
+
+| File | What it is |
+|---|---|
+| [`Theorems/AbelBinomial/A.lean`](Theorems/AbelBinomial/A.lean) | The statement, formalized independently by one agent |
+| [`Theorems/AbelBinomial/B.lean`](Theorems/AbelBinomial/B.lean) | The statement, formalized independently by a second agent, blind to the first |
+| [`Theorems/AbelBinomial/Equiv.lean`](Theorems/AbelBinomial/Equiv.lean) | Proof that A and B say the same thing |
+| [`Theorems/AbelBinomial/Proof.lean`](Theorems/AbelBinomial/Proof.lean) | The proof of the theorem |
+| [`data/tasks/AbelBinomial.json`](data/tasks/AbelBinomial.json) | Metadata: attempts, Mathlib lemmas used, notes |
+| [`locked.txt`](locked.txt) | Hashes of A, B and Equiv. They may never change once locked |
+
+## How it was proved
 
 Induction on m for fixed w != 0 (via the B form with the k=m term split off). The z-derivative of the left side at m+1 equals (m+1) times the left side at m with z+1, so by induction the difference from w^-1 (z+w+m+1)^(m+1) is constant in z. At z = -w-(m+1) the right side is 0 and the left side becomes an alternating binomial sum of a degree m-1 polynomial, which is the m-th finite difference and vanishes. Compiled first try after the derivative bookkeeping.
 
-## Check it yourself
+Mathlib lemmas used: `fwdDiff_iter_pow_eq_zero_of_lt`, `fwdDiff_iter_eq_sum_shift`, `is_const_of_deriv_eq_zero`, `HasDerivAt.pow`, `HasDerivAt.fun_sum`, `Nat.add_one_mul_choose_eq`, `Nat.choose_symm`, `Finset.sum_range_reflect`, `Finset.sum_range_succ'`.
+
+## Checking it yourself
 
 ```
 lake exe cache get
@@ -22,4 +33,4 @@ lake build
 python3 scripts/gate.py
 ```
 
-Part of [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
+The gate rejects any `sorry`, any axiom beyond Lean's three standard ones, any proof that does not prove exactly statement A, and any change to a locked file. CI runs it on every push. Toolchain and Mathlib are pinned in `lean-toolchain` and `lake-manifest.json`.
