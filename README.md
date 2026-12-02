@@ -21,7 +21,7 @@ This is a machine-checked proof in Lean 4 and Mathlib, from [TuriMath](https://g
 
 ## How it was proved
 
-Induction on m for fixed w != 0 (via the B form with the k=m term split off). The z-derivative of the left side at m+1 equals (m+1) times the left side at m with z+1, so by induction the difference from w^-1 (z+w+m+1)^(m+1) is constant in z. At z = -w-(m+1) the right side is 0 and the left side becomes an alternating binomial sum of a degree m-1 polynomial, which is the m-th finite difference and vanishes. Compiled first try after the derivative bookkeeping.
+Induction on m for fixed w != 0 (via the B form with the k=m term split off). The z-derivative of the left side at m+1 equals (m+1) times the left side at m with z+1, so by induction the difference from w^-1 (z+w+m+1)^(m+1) is constant in z. At z = -w-(m+1) the right side is 0 and the left side becomes an alternating binomial sum of a degree m-1 polynomial, which is the m-th finite difference and vanishes.
 
 Mathlib lemmas used: `fwdDiff_iter_pow_eq_zero_of_lt`, `fwdDiff_iter_eq_sum_shift`, `is_const_of_deriv_eq_zero`, `HasDerivAt.pow`, `HasDerivAt.fun_sum`, `Nat.add_one_mul_choose_eq`, `Nat.choose_symm`, `Finset.sum_range_reflect`, `Finset.sum_range_succ'`.
 
